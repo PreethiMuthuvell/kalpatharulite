@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="kalpatarulite.ActivationExpired">
+
+	<padding>
+		<Insets bottom="20.0" left="50.0" right="50.0" top="20.0" />
+	</padding>
+	<children>
+		<VBox alignment="CENTER">
+			<children>
+				<HBox alignment="CENTER" prefHeight="218.0" prefWidth="1180.0">
+					<children>
+						<VBox alignment="CENTER" spacing="20.0" HBox.hgrow="ALWAYS">
+							<children>
+								<Label style="-fx-text-fill: -text-color; -fx-font-weight: bold;" styleClass="h2" text="LICENSE INFO">
+									<VBox.margin>
+										<Insets top="10.0" />
+									</VBox.margin>
+								</Label>
+								<HBox alignment="CENTER_LEFT" layoutY="341.0">
+									<styleClass>
+										<String fx:value="rounded" />
+										<String fx:value="txt-elegant" />
+									</styleClass>
+								</HBox>
+								<Label fx:id="lbl_error" alignment="CENTER" contentDisplay="CENTER" style="-fx-font-size: 20; -fx-font-weight: bold;" styleClass="text-danger" />
+								<Label text="Please contact - support@kalpataru.gold">
+									<padding>
+										<Insets left="6.0" />
+									</padding>
+									<styleClass>
+										<String fx:value="h3" />
+										<String fx:value="title" />
+									</styleClass>
+								</Label>
+								<Button fx:id="activate" defaultButton="true" minHeight="26.0" mnemonicParsing="false" onAction="#activate" prefHeight="39.0" prefWidth="94.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="Exit">
+									<styleClass>
+										<String fx:value="btn-large" />
+										<String fx:value="login" />
+									</styleClass>
+								</Button>
+							</children>
+							<HBox.margin>
+								<Insets right="10.0" />
+							</HBox.margin>
+						</VBox>
+					</children>
+				</HBox>
+			</children>
+		</VBox>
+	</children>
+</StackPane>
