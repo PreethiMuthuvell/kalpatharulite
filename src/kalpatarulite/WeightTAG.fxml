@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane onKeyPressed="#handle" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="kalpatarulite.TagController">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onKeyPressed="#handle" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="kalpatarulite.TagController">
     <children>
         <TabPane>
             <tabs>
@@ -31,79 +31,124 @@
                                     <Insets top="20.0" />
                                  </VBox.margin>
                               </Label>
-                              <HBox prefHeight="114.0" prefWidth="1257.0">
+                              <HBox>
                                  <children>
-                                    <HBox prefHeight="94.0" prefWidth="1238.0" style="-fx-background-color: #ffffff;">
+                                    <HBox style="-fx-background-color: #ffffff;" HBox.hgrow="ALWAYS">
                                        <children>
                                           <VBox spacing="10.0">
                                              <children>
-                                                <Label style="-fx-font-size: 15;" text="TAG number">
+                                                <Label style="-fx-font-size: 15;" text="TAG number - 1">
                                                    <VBox.margin>
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="tagNumber" disable="true" opacity="0.99" prefHeight="40.0" prefWidth="250.0" style="-fx-background-color: #D3D3D3; -fx-font-weight: bold; -fx-border-color: black;">
+                                                <TextField fx:id="tagNumber" disable="true" opacity="0.99" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #D3D3D3; -fx-font-weight: bold; -fx-border-color: black;">
                                                    <VBox.margin>
                                                       <Insets />
                                                    </VBox.margin>
                                                 </TextField>
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="15.0" left="15.0" right="15.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Gross Wt" />
-                                                <TextField fx:id="tagGrossWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="tagGrossWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Stone Wt" />
-                                                <TextField fx:id="tagStoneWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="tagStoneWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Beads Wt" />
-                                                <TextField fx:id="beadsWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="200.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="tagBeadsWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Pearl Wt" />
-                                                <TextField fx:id="tagPearlWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="tagPearlWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox layoutX="846.0" layoutY="10.0" spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Emerald Wt" />
-                                                <TextField fx:id="emeraldWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="tagEmeraldWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
-                                          <VBox layoutX="1060.0" layoutY="10.0" prefHeight="94.0" prefWidth="166.0" spacing="10.0">
+                                          <VBox layoutX="1060.0" layoutY="10.0" spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Ruby Wt" />
-                                                <TextField fx:id="rubyWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="tagRubyWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Kunda Wt" />
+                                                <TextField fx:id="tagKundanWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="WS/AD Wt" />
+                                                <TextField fx:id="tagWsadWt" onKeyPressed="#handle" opacity="0.96" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Net Wt" />
+                                                <TextField fx:id="tagNetWt" disable="true" onKeyPressed="#handle" opacity="0.96" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold; -fx-background-color: #D3D3D3 #D3D3D3; -fx-border-color: black;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="HUID" />
+                                                <TextField fx:id="tagHUID" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Purity" />
+                                                <TextField fx:id="tagPurity" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                        </children>
@@ -116,78 +161,152 @@
                                     <Insets bottom="10.0" right="10.0" top="10.0" />
                                  </padding>
                               </HBox>
-                              <HBox prefHeight="112.0" prefWidth="1224.0" style="-fx-background-color: #ffffff;">
-                                 <padding>
-                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                                 </padding>
+                              <HBox>
                                  <children>
-                                    <HBox alignment="CENTER" layoutX="20.0" layoutY="20.0" prefHeight="92.0" prefWidth="863.0" spacing="10.0">
+                                    <HBox style="-fx-background-color: #ffffff;" HBox.hgrow="ALWAYS">
                                        <children>
                                           <VBox spacing="10.0">
                                              <children>
-                                                <Label style="-fx-font-size: 15;" text="Kunda Wt" />
-                                                <TextField fx:id="tagKundanWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <Label style="-fx-font-size: 15;" text="TAG number - 2">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </Label>
+                                                <TextField fx:id="tagNumber2" disable="true" opacity="0.99" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #D3D3D3; -fx-font-weight: bold; -fx-border-color: black;">
+                                                   <VBox.margin>
+                                                      <Insets />
+                                                   </VBox.margin>
+                                                </TextField>
                                              </children>
                                              <padding>
                                                 <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                                              </padding>
                                           </VBox>
-                                          <VBox layoutX="214.0" layoutY="10.0" spacing="10.0">
+                                          <VBox spacing="10.0">
                                              <children>
-                                                <Label style="-fx-font-size: 15;" text="WS/AD Wt" />
-                                                <TextField fx:id="wsadWt" disable="true" onKeyPressed="#handle" opacity="0.96" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <Label style="-fx-font-size: 15;" text="Gross Wt" />
+                                                <TextField fx:id="tagGrossWt2" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Stone Wt" />
+                                                <TextField fx:id="tagStoneWt2" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Beads Wt" />
+                                                <TextField fx:id="tagBeadsWt2" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Pearl Wt" />
+                                                <TextField fx:id="tagPearlWt2" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox layoutX="846.0" layoutY="10.0" spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Emerald Wt" />
+                                                <TextField fx:id="tagEmeraldWt2" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox layoutX="1060.0" layoutY="10.0" spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Ruby Wt" />
+                                                <TextField fx:id="tagRubyWt2" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Kunda Wt" />
+                                                <TextField fx:id="tagKundanWt2" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="WS/AD Wt" />
+                                                <TextField fx:id="tagWsadWt2" onKeyPressed="#handle" opacity="0.96" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Net Wt" />
-                                                <TextField fx:id="tagNetWt" disable="true" onKeyPressed="#handle" opacity="0.96" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="tagNetWt2" disable="true" onKeyPressed="#handle" opacity="0.96" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold; -fx-background-color: #D3D3D3 #D3D3D3 #D3D3D3 #D3D3D3; -fx-border-color: black;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
-                                          <VBox prefHeight="92.0" prefWidth="146.0" spacing="10.0">
+                                          <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="HUID" />
-                                                <TextField fx:id="tagHUID" onKeyPressed="#handle" prefHeight="40.0" prefWidth="200.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="tagHUID2" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
-                                          <VBox prefHeight="92.0" prefWidth="163.0" spacing="10.0">
+                                          <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Purity" />
-                                                <TextField fx:id="tagPurity" onKeyPressed="#handle" prefHeight="40.0" prefWidth="200.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="tagPurity2" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                        </children>
-                                    </HBox>
-                                    <HBox alignment="CENTER" prefHeight="106.0" prefWidth="339.0" spacing="30.0">
-                                       <children>
-                                          <Button fx:id="print" mnemonicParsing="false" onAction="#print" prefWidth="163.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="Print (F1)">
-                                             <effect>
-                                                <DropShadow color="#00000080" />
-                                             </effect>
-                                          </Button>
-                                          <Button fx:id="tagReset" mnemonicParsing="false" onAction="#tagReset" prefWidth="163.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="Reset (F3)">
-                                             <effect>
-                                                <DropShadow color="#00000080" />
-                                             </effect>
-                                          </Button>
-                                       </children>
+                                       <effect>
+                                          <DropShadow color="#00000080" />
+                                       </effect>
                                     </HBox>
                                  </children>
-                                 <effect>
-                                    <DropShadow />
-                                 </effect>
+                                 <padding>
+                                    <Insets bottom="10.0" right="10.0" top="10.0" />
+                                 </padding>
+                              </HBox>
+                              <HBox spacing="10.0">
+                                 <children>
+                                    <Button fx:id="print" mnemonicParsing="false" onAction="#print" prefWidth="163.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="Print (F1)">
+                                       <effect>
+                                          <DropShadow color="#00000080" />
+                                       </effect>
+                                    </Button>
+                                    <Button fx:id="tagReset" mnemonicParsing="false" onAction="#tagReset" prefWidth="163.0" style="-fx-font-size: 20; -fx-font-weight: bold;" text="Reset (F3)">
+                                       <effect>
+                                          <DropShadow color="#00000080" />
+                                       </effect>
+                                    </Button>
+                                 </children>
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
                               </HBox>
                               <Separator prefWidth="200.0">
                                  <VBox.margin>
@@ -213,7 +332,7 @@
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="rNumber" onKeyPressed="#handle" prefHeight="40.0" prefWidth="250.0" style="-fx-font-size: 15; -fx-font-weight: bold;">
+                                                <TextField fx:id="rNumber" onKeyPressed="#handle" prefHeight="40.0" prefWidth="200.0" style="-fx-font-size: 15; -fx-font-weight: bold;">
                                                    <VBox.margin>
                                                       <Insets />
                                                    </VBox.margin>
@@ -226,64 +345,100 @@
                                           <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Gross Wt" />
-                                                <TextField fx:id="rGrossWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="rGrossWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Stone Wt" />
-                                                <TextField fx:id="rStoneWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="rStoneWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
-                                                <Label style="-fx-font-size: 15;" text="Kunda Wt" />
-                                                <TextField fx:id="rKundanWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <Label style="-fx-font-size: 15;" text="Beads Wt" />
+                                                <TextField fx:id="rBeadsWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Pearl Wt" />
-                                                <TextField fx:id="rPearlWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="rPearlWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Emerald Wt" />
+                                                <TextField fx:id="rEmeraldWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Ruby Wt" />
+                                                <TextField fx:id="rRubyWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="Kunda Wt" />
+                                                <TextField fx:id="rKundanWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label style="-fx-font-size: 15;" text="WS/AD Wt" />
+                                                <TextField fx:id="rWsadWt" onKeyPressed="#handle" opacity="0.96" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Net Wt" />
-                                                <TextField fx:id="rNetWt" disable="true" onKeyPressed="#handle" opacity="0.99" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="rNetWt" disable="true" onKeyPressed="#handle" opacity="0.99" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold; -fx-background-color: #D3D3D3 #D3D3D3 #D3D3D3 #D3D3D3; -fx-border-color: black;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="HUID" />
-                                                <TextField fx:id="rHUID" onKeyPressed="#handle" prefHeight="40.0" prefWidth="200.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="rHUID" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
                                                 <Label style="-fx-font-size: 15;" text="Purity" />
-                                                <TextField fx:id="rPurity" onKeyPressed="#handle" prefHeight="40.0" prefWidth="200.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                                <TextField fx:id="rPurity" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                              </padding>
                                           </VBox>
                                        </children>
@@ -382,6 +537,15 @@
                                              <children>
                                                 <Label fx:id="reduceStoneWtLable" style="-fx-font-size: 15;" styleClass="txt-label" text="Reduce Stone Wt" />
                                                 <ComboBox fx:id="reduceStoneWt" prefHeight="41.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox spacing="10.0">
+                                             <children>
+                                                <Label fx:id="reduceStoneWtLable1" style="-fx-font-size: 15;" styleClass="txt-label" text="Label Column" />
+                                                <ComboBox fx:id="labelColumn" prefHeight="41.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
                                                 <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />

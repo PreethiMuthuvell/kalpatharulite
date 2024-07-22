@@ -17,7 +17,7 @@ public class KalpaTaruLite extends Application {
         Parent sceneMain = loader.load();
         TagController controller = loader.<TagController> getController();
         controller.initVariable();
-        Scene scene = new Scene(sceneMain, 1280, 720);
+        Scene scene = new Scene(sceneMain, 1280, 820);
         st.centerOnScreen();
         st.setScene(scene);
         st.setTitle("KalpaTaru");

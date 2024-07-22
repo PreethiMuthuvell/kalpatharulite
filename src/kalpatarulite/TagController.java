@@ -56,6 +56,54 @@ public class TagController implements Initializable {
     private TextField tagPurity;
 
     @FXML
+    private TextField tagBeadsWt;
+
+    @FXML
+    private TextField tagEmeraldWt;
+
+    @FXML
+    private TextField tagRubyWt;
+
+    @FXML
+    private TextField tagWsadWt;
+
+    @FXML
+    private TextField tagNumber2;
+
+    @FXML
+    private TextField tagGrossWt2;
+
+    @FXML
+    private TextField tagStoneWt2;
+
+    @FXML
+    private TextField tagBeadsWt2;
+
+    @FXML
+    private TextField tagPearlWt2;
+
+    @FXML
+    private TextField tagEmeraldWt2;
+
+    @FXML
+    private TextField tagRubyWt2;
+
+    @FXML
+    private TextField tagKundanWt2;
+
+    @FXML
+    private TextField tagWsadWt2;
+
+    @FXML
+    private TextField tagNetWt2;
+
+    @FXML
+    private TextField tagHUID2;
+
+    @FXML
+    private TextField tagPurity2;
+
+    @FXML
     private Button print;
 
     @FXML
@@ -321,16 +369,33 @@ public class TagController implements Initializable {
         try {
             error.setText("");
             Map<String, Object> parameters = new HashMap<String, Object>();
+            parameters.put("companyCode", companyCode.getText().toString());
             parameters.put("tagNo", tagNumber.getText().toString());
             parameters.put("grossWt", Constants.gramRoundOff(tagGrossWt.getText().toString()));
-            parameters.put("netWt", Constants.gramRoundOff(tagNetWt.getText().toString()));
+            parameters.put("netWt", Constants.gramRoundOff(tagPearlWt.getText().toString()));
+            parameters.put("tagType", "");
+            parameters.put("tagPurity", tagPurity.getText());
+            parameters.put("huid", !tagHUID.getText().isEmpty() ? "H: " + tagHUID.getText().toString() : "");
             parameters.put("stoneWt", Constants.gramRoundOff(tagStoneWt.getText().toString()));
             parameters.put("kundanWt", Constants.gramRoundOff(tagKundanWt.getText().toString()));
             parameters.put("pearlWt", Constants.gramRoundOff(tagPearlWt.getText().toString()));
-            parameters.put("huid", !tagHUID.getText().isEmpty() ? "H: " + tagHUID.getText().toString() : "");
+            parameters.put("beadsWt", Constants.gramRoundOff(tagBeadsWt.getText().toString()));
+            parameters.put("emeraldWt", Constants.gramRoundOff(tagEmeraldWt.getText().toString()));
+            parameters.put("rubyWt", Constants.gramRoundOff(tagRubyWt.getText().toString()));
+            parameters.put("wsadWt", Constants.gramRoundOff(tagWsadWt.getText().toString()));
+            parameters.put("tagNo2", tagNumber2.getText().toString());
+            parameters.put("grossWt2", Constants.gramRoundOff(tagGrossWt2.getText().toString()));
+            parameters.put("netWt2", Constants.gramRoundOff(tagPearlWt2.getText().toString()));
             parameters.put("tagType", "");
-            parameters.put("tagPurity", tagPurity.getText());
-            parameters.put("companyCode", companyCode.getText().toString());
+            parameters.put("tagPurity", tagPurity2.getText());
+            parameters.put("huid2", !tagHUID2.getText().isEmpty() ? "H: " + tagHUID2.getText().toString() : "");
+            parameters.put("stoneWt2", Constants.gramRoundOff(tagStoneWt2.getText().toString()));
+            parameters.put("kundanWt2", Constants.gramRoundOff(tagKundanWt2.getText().toString()));
+            parameters.put("pearlWt2", Constants.gramRoundOff(tagPearlWt2.getText().toString()));
+            parameters.put("beadsWt2", Constants.gramRoundOff(tagBeadsWt2.getText().toString()));
+            parameters.put("emeraldWt2", Constants.gramRoundOff(tagEmeraldWt2.getText().toString()));
+            parameters.put("rubyWt2", Constants.gramRoundOff(tagRubyWt2.getText().toString()));
+            parameters.put("wsadWt2", Constants.gramRoundOff(tagWsadWt2.getText().toString()));
             Constants.print(Constants.WeightTag.toString().replace("file:/", ""), parameters);
             tagReset();
             error.setStyle("-fx-font-size: 15; -fx-text-fill: Green; -fx-font-weight: Bold;");
@@ -377,6 +442,7 @@ public class TagController implements Initializable {
         laserPurity.clear();
         laserHUID.clear();
         errorLaserMaking.setText("");
+
     }
 
     @FXML
@@ -536,6 +602,22 @@ public class TagController implements Initializable {
         tagPurity.clear();
         tagNumber.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
         error.setText("");
+        tagBeadsWt.clear();
+        tagEmeraldWt.clear();
+        tagRubyWt.clear();
+        tagWsadWt.clear();
+        tagNumber2.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
+        tagGrossWt2.clear();
+        tagStoneWt2.clear();
+        tagBeadsWt2.clear();
+        tagPearlWt2.clear();
+        tagEmeraldWt2.clear();
+        tagRubyWt2.clear();
+        tagKundanWt2.clear();
+        tagWsadWt2.clear();
+        tagNetWt2.clear();
+        tagHUID2.clear();
+        tagPurity2.clear();
     }
 
     @Override
@@ -546,6 +628,7 @@ public class TagController implements Initializable {
         tagDigit.getItems().addAll("3", "4", "5", "6", "7", "8", "9");
         tagDigit.getSelectionModel().select("6");
         tagNumber.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
+        tagNumber2.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
 
         print.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
@@ -619,28 +702,104 @@ public class TagController implements Initializable {
             tagNumber.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
         });
 
+        prefix.setOnKeyReleased(event -> {
+            tagNumber2.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
+        });
+
         tagGrossWt.setOnKeyReleased(e -> {
-            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0");
+            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0") + Double.parseDouble(!tagBeadsWt.getText().isEmpty() ? tagBeadsWt.getText() : "0") + Double.parseDouble(!tagEmeraldWt.getText().isEmpty() ? tagEmeraldWt.getText() : "0") + Double.parseDouble(!tagRubyWt.getText().isEmpty() ? tagRubyWt.getText() : "0") + Double.parseDouble(!tagWsadWt.getText().isEmpty() ? tagWsadWt.getText() : "0");
             double netWt = Double.parseDouble(!tagGrossWt.getText().isEmpty() ? tagGrossWt.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt : 0);
             tagNetWt.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt))));
         });
 
         tagStoneWt.setOnKeyReleased(e -> {
-            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0");
+            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0") + Double.parseDouble(!tagBeadsWt.getText().isEmpty() ? tagBeadsWt.getText() : "0") + Double.parseDouble(!tagEmeraldWt.getText().isEmpty() ? tagEmeraldWt.getText() : "0") + Double.parseDouble(!tagRubyWt.getText().isEmpty() ? tagRubyWt.getText() : "0") + Double.parseDouble(!tagWsadWt.getText().isEmpty() ? tagWsadWt.getText() : "0");
             double netWt = Double.parseDouble(!tagGrossWt.getText().isEmpty() ? tagGrossWt.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt : 0);
             tagNetWt.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt))));
         });
 
         tagKundanWt.setOnKeyReleased(e -> {
-            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0");
+            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0") + Double.parseDouble(!tagBeadsWt.getText().isEmpty() ? tagBeadsWt.getText() : "0") + Double.parseDouble(!tagEmeraldWt.getText().isEmpty() ? tagEmeraldWt.getText() : "0") + Double.parseDouble(!tagRubyWt.getText().isEmpty() ? tagRubyWt.getText() : "0") + Double.parseDouble(!tagWsadWt.getText().isEmpty() ? tagWsadWt.getText() : "0");
             double netWt = Double.parseDouble(!tagGrossWt.getText().isEmpty() ? tagGrossWt.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt : 0);
             tagNetWt.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt))));
         });
 
         tagPearlWt.setOnKeyReleased(e -> {
-            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0");
+            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0") + Double.parseDouble(!tagBeadsWt.getText().isEmpty() ? tagBeadsWt.getText() : "0") + Double.parseDouble(!tagEmeraldWt.getText().isEmpty() ? tagEmeraldWt.getText() : "0") + Double.parseDouble(!tagRubyWt.getText().isEmpty() ? tagRubyWt.getText() : "0") + Double.parseDouble(!tagWsadWt.getText().isEmpty() ? tagWsadWt.getText() : "0");
             double netWt = Double.parseDouble(!tagGrossWt.getText().isEmpty() ? tagGrossWt.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt : 0);
             tagNetWt.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt))));
+        });
+
+        tagBeadsWt.setOnKeyReleased(e -> {
+            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0") + Double.parseDouble(!tagBeadsWt.getText().isEmpty() ? tagBeadsWt.getText() : "0") + Double.parseDouble(!tagEmeraldWt.getText().isEmpty() ? tagEmeraldWt.getText() : "0") + Double.parseDouble(!tagRubyWt.getText().isEmpty() ? tagRubyWt.getText() : "0") + Double.parseDouble(!tagWsadWt.getText().isEmpty() ? tagWsadWt.getText() : "0");
+            double netWt = Double.parseDouble(!tagGrossWt.getText().isEmpty() ? tagGrossWt.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt : 0);
+            tagNetWt.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt))));
+        });
+
+        tagEmeraldWt.setOnKeyReleased(e -> {
+            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0") + Double.parseDouble(!tagBeadsWt.getText().isEmpty() ? tagBeadsWt.getText() : "0") + Double.parseDouble(!tagEmeraldWt.getText().isEmpty() ? tagEmeraldWt.getText() : "0") + Double.parseDouble(!tagRubyWt.getText().isEmpty() ? tagRubyWt.getText() : "0") + Double.parseDouble(!tagWsadWt.getText().isEmpty() ? tagWsadWt.getText() : "0");
+            double netWt = Double.parseDouble(!tagGrossWt.getText().isEmpty() ? tagGrossWt.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt : 0);
+            tagNetWt.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt))));
+        });
+
+        tagRubyWt.setOnKeyReleased(e -> {
+            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0") + Double.parseDouble(!tagBeadsWt.getText().isEmpty() ? tagBeadsWt.getText() : "0") + Double.parseDouble(!tagEmeraldWt.getText().isEmpty() ? tagEmeraldWt.getText() : "0") + Double.parseDouble(!tagRubyWt.getText().isEmpty() ? tagRubyWt.getText() : "0") + Double.parseDouble(!tagWsadWt.getText().isEmpty() ? tagWsadWt.getText() : "0");
+            double netWt = Double.parseDouble(!tagGrossWt.getText().isEmpty() ? tagGrossWt.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt : 0);
+            tagNetWt.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt))));
+        });
+
+        tagWsadWt.setOnKeyReleased(e -> {
+            double stWt = Double.parseDouble(!tagStoneWt.getText().isEmpty() ? tagStoneWt.getText() : "0") + Double.parseDouble(!tagKundanWt.getText().isEmpty() ? tagKundanWt.getText() : "0") + Double.parseDouble(!tagPearlWt.getText().isEmpty() ? tagPearlWt.getText() : "0") + Double.parseDouble(!tagBeadsWt.getText().isEmpty() ? tagBeadsWt.getText() : "0") + Double.parseDouble(!tagEmeraldWt.getText().isEmpty() ? tagEmeraldWt.getText() : "0") + Double.parseDouble(!tagRubyWt.getText().isEmpty() ? tagRubyWt.getText() : "0") + Double.parseDouble(!tagWsadWt.getText().isEmpty() ? tagWsadWt.getText() : "0");
+            double netWt = Double.parseDouble(!tagGrossWt.getText().isEmpty() ? tagGrossWt.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt : 0);
+            tagNetWt.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt))));
+        });
+
+        tagGrossWt2.setOnKeyReleased(e -> {
+            double stWt2 = Double.parseDouble(!tagStoneWt2.getText().isEmpty() ? tagStoneWt2.getText() : "0") + Double.parseDouble(!tagKundanWt2.getText().isEmpty() ? tagKundanWt2.getText() : "0") + Double.parseDouble(!tagPearlWt2.getText().isEmpty() ? tagPearlWt2.getText() : "0") + Double.parseDouble(!tagBeadsWt2.getText().isEmpty() ? tagBeadsWt2.getText() : "0") + Double.parseDouble(!tagEmeraldWt2.getText().isEmpty() ? tagEmeraldWt2.getText() : "0") + Double.parseDouble(!tagRubyWt2.getText().isEmpty() ? tagRubyWt2.getText() : "0") + Double.parseDouble(!tagWsadWt2.getText().isEmpty() ? tagWsadWt2.getText() : "0");
+            double netWt2 = Double.parseDouble(!tagGrossWt2.getText().isEmpty() ? tagGrossWt2.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt2 : 0);
+            tagNetWt2.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt2))));
+        });
+
+        tagStoneWt2.setOnKeyReleased(e -> {
+            double stWt2 = Double.parseDouble(!tagStoneWt2.getText().isEmpty() ? tagStoneWt2.getText() : "0") + Double.parseDouble(!tagKundanWt2.getText().isEmpty() ? tagKundanWt2.getText() : "0") + Double.parseDouble(!tagPearlWt2.getText().isEmpty() ? tagPearlWt2.getText() : "0") + Double.parseDouble(!tagBeadsWt2.getText().isEmpty() ? tagBeadsWt2.getText() : "0") + Double.parseDouble(!tagEmeraldWt2.getText().isEmpty() ? tagEmeraldWt2.getText() : "0") + Double.parseDouble(!tagRubyWt2.getText().isEmpty() ? tagRubyWt2.getText() : "0") + Double.parseDouble(!tagWsadWt2.getText().isEmpty() ? tagWsadWt2.getText() : "0");
+            double netWt2 = Double.parseDouble(!tagGrossWt2.getText().isEmpty() ? tagGrossWt2.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt2 : 0);
+            tagNetWt2.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt2))));
+        });
+
+        tagKundanWt2.setOnKeyReleased(e -> {
+            double stWt2 = Double.parseDouble(!tagStoneWt2.getText().isEmpty() ? tagStoneWt2.getText() : "0") + Double.parseDouble(!tagKundanWt2.getText().isEmpty() ? tagKundanWt2.getText() : "0") + Double.parseDouble(!tagPearlWt2.getText().isEmpty() ? tagPearlWt2.getText() : "0") + Double.parseDouble(!tagBeadsWt2.getText().isEmpty() ? tagBeadsWt2.getText() : "0") + Double.parseDouble(!tagEmeraldWt2.getText().isEmpty() ? tagEmeraldWt2.getText() : "0") + Double.parseDouble(!tagRubyWt2.getText().isEmpty() ? tagRubyWt2.getText() : "0") + Double.parseDouble(!tagWsadWt2.getText().isEmpty() ? tagWsadWt2.getText() : "0");
+            double netWt2 = Double.parseDouble(!tagGrossWt2.getText().isEmpty() ? tagGrossWt2.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt2 : 0);
+            tagNetWt2.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt2))));
+        });
+
+        tagPearlWt2.setOnKeyReleased(e -> {
+            double stWt2 = Double.parseDouble(!tagStoneWt2.getText().isEmpty() ? tagStoneWt2.getText() : "0") + Double.parseDouble(!tagKundanWt2.getText().isEmpty() ? tagKundanWt2.getText() : "0") + Double.parseDouble(!tagPearlWt2.getText().isEmpty() ? tagPearlWt2.getText() : "0") + Double.parseDouble(!tagBeadsWt2.getText().isEmpty() ? tagBeadsWt2.getText() : "0") + Double.parseDouble(!tagEmeraldWt2.getText().isEmpty() ? tagEmeraldWt2.getText() : "0") + Double.parseDouble(!tagRubyWt2.getText().isEmpty() ? tagRubyWt2.getText() : "0") + Double.parseDouble(!tagWsadWt2.getText().isEmpty() ? tagWsadWt2.getText() : "0");
+            double netWt2 = Double.parseDouble(!tagGrossWt2.getText().isEmpty() ? tagGrossWt2.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt2 : 0);
+            tagNetWt2.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt2))));
+        });
+
+        tagBeadsWt2.setOnKeyReleased(e -> {
+            double stWt2 = Double.parseDouble(!tagStoneWt2.getText().isEmpty() ? tagStoneWt2.getText() : "0") + Double.parseDouble(!tagKundanWt2.getText().isEmpty() ? tagKundanWt2.getText() : "0") + Double.parseDouble(!tagPearlWt2.getText().isEmpty() ? tagPearlWt2.getText() : "0") + Double.parseDouble(!tagBeadsWt2.getText().isEmpty() ? tagBeadsWt2.getText() : "0") + Double.parseDouble(!tagEmeraldWt2.getText().isEmpty() ? tagEmeraldWt2.getText() : "0") + Double.parseDouble(!tagRubyWt2.getText().isEmpty() ? tagRubyWt2.getText() : "0") + Double.parseDouble(!tagWsadWt2.getText().isEmpty() ? tagWsadWt2.getText() : "0");
+            double netWt2 = Double.parseDouble(!tagGrossWt2.getText().isEmpty() ? tagGrossWt2.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt2 : 0);
+            tagNetWt2.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt2))));
+        });
+
+        tagEmeraldWt2.setOnKeyReleased(e -> {
+            double stWt2 = Double.parseDouble(!tagStoneWt2.getText().isEmpty() ? tagStoneWt2.getText() : "0") + Double.parseDouble(!tagKundanWt2.getText().isEmpty() ? tagKundanWt2.getText() : "0") + Double.parseDouble(!tagPearlWt2.getText().isEmpty() ? tagPearlWt2.getText() : "0") + Double.parseDouble(!tagBeadsWt2.getText().isEmpty() ? tagBeadsWt2.getText() : "0") + Double.parseDouble(!tagEmeraldWt2.getText().isEmpty() ? tagEmeraldWt2.getText() : "0") + Double.parseDouble(!tagRubyWt2.getText().isEmpty() ? tagRubyWt2.getText() : "0") + Double.parseDouble(!tagWsadWt2.getText().isEmpty() ? tagWsadWt2.getText() : "0");
+            double netWt2 = Double.parseDouble(!tagGrossWt2.getText().isEmpty() ? tagGrossWt2.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt2 : 0);
+            tagNetWt2.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt2))));
+        });
+
+        tagRubyWt2.setOnKeyReleased(e -> {
+            double stWt2 = Double.parseDouble(!tagStoneWt2.getText().isEmpty() ? tagStoneWt2.getText() : "0") + Double.parseDouble(!tagKundanWt2.getText().isEmpty() ? tagKundanWt2.getText() : "0") + Double.parseDouble(!tagPearlWt2.getText().isEmpty() ? tagPearlWt2.getText() : "0") + Double.parseDouble(!tagBeadsWt2.getText().isEmpty() ? tagBeadsWt2.getText() : "0") + Double.parseDouble(!tagEmeraldWt2.getText().isEmpty() ? tagEmeraldWt2.getText() : "0") + Double.parseDouble(!tagRubyWt2.getText().isEmpty() ? tagRubyWt2.getText() : "0") + Double.parseDouble(!tagWsadWt2.getText().isEmpty() ? tagWsadWt2.getText() : "0");
+            double netWt2 = Double.parseDouble(!tagGrossWt2.getText().isEmpty() ? tagGrossWt2.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt2 : 0);
+            tagNetWt2.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt2))));
+        });
+
+        tagWsadWt2.setOnKeyReleased(e -> {
+            double stWt2 = Double.parseDouble(!tagStoneWt2.getText().isEmpty() ? tagStoneWt2.getText() : "0") + Double.parseDouble(!tagKundanWt2.getText().isEmpty() ? tagKundanWt2.getText() : "0") + Double.parseDouble(!tagPearlWt2.getText().isEmpty() ? tagPearlWt2.getText() : "0") + Double.parseDouble(!tagBeadsWt2.getText().isEmpty() ? tagBeadsWt2.getText() : "0") + Double.parseDouble(!tagEmeraldWt2.getText().isEmpty() ? tagEmeraldWt2.getText() : "0") + Double.parseDouble(!tagRubyWt2.getText().isEmpty() ? tagRubyWt2.getText() : "0") + Double.parseDouble(!tagWsadWt2.getText().isEmpty() ? tagWsadWt2.getText() : "0");
+            double netWt2 = Double.parseDouble(!tagGrossWt2.getText().isEmpty() ? tagGrossWt2.getText() : "0") - (reduceStoneWt.getSelectionModel().getSelectedItem() != null && !reduceStoneWt.getSelectionModel().getSelectedItem().equalsIgnoreCase("No") ? stWt2 : 0);
+            tagNetWt2.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt2))));
         });
 
         rGrossWt.setOnKeyReleased(e -> {
