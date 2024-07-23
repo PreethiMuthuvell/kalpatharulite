@@ -32,6 +32,7 @@ import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import net.sf.jasperreports.engine.*;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.xssf.usermodel.XSSFCellStyle;
@@ -49,11 +50,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.stage.StageStyle;
-import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JRException;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperPrintManager;
 
 public class Constants {
 
@@ -645,6 +641,10 @@ public class Constants {
 
     public static boolean print(String fileName, Map<String, Object> parameters) throws JRException {
         JasperPrint jasperPrint = JasperFillManager.fillReport(fileName, parameters, new JREmptyDataSource());
+        String timestamp = new SimpleDateFormat("yyyyMMddHHmmss").format(new Date());
+        String uniqueFileName = "filename_" + timestamp + ".pdf";
+        String filePath = System.getProperty("user.home") + File.separator + "Downloads" + File.separator + uniqueFileName;
+        JasperExportManager.exportReportToPdfFile(jasperPrint, filePath);
         boolean isPrinted = JasperPrintManager.printReport(jasperPrint, false);
         return isPrinted;
     }

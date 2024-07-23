@@ -6,10 +6,7 @@ import java.io.FileInputStream;
 import java.io.FileWriter;
 import java.net.URL;
 import java.time.LocalDate;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.ResourceBundle;
+import java.util.*;
 
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
@@ -277,7 +274,7 @@ public class TagController implements Initializable {
 
     private void tagTemplate() {
         try {
-            Constants.export("Tag Template", "Tag Template", "Tag Number,Gross Wt,Stone Wt,Kundan Wt,Pearl Wt,Net Wt,HUID,Purity,Company Code");
+            Constants.export("Tag Template", "Tag Template", "Tag Number,Gross Wt,Stone Wt,Beads Wt,Kundan Wt,Pearl Wt,Emerald Wt,Ruby Wt,WS/AD Wt,Net Wt,HUID,Purity,Company Code");
             error.setStyle("-fx-font-size: 15; -fx-text-fill: Green; -fx-font-weight: Bold;");
             error.setText("Please Check The Download Folder");
         } catch (Exception e) {
@@ -301,12 +298,14 @@ public class TagController implements Initializable {
                 XSSFSheet sheet = wb.getSheetAt(0);
                 Iterator<Row> itr = sheet.iterator();
                 int rowCount = 0;
+                Map<String, Object> parameters = new HashMap<>();
+                List<Map<String, Object>> rowDataList = new ArrayList<>();
                 while (itr.hasNext()) {
                     Row row = itr.next();
                     Iterator<Cell> cellIterator = row.cellIterator();
-                    Map<String, Object> parameters = new HashMap<String, Object>();
                     int i = 0;
                     if (rowCount >= 1) {
+                        Map<String, Object> rowParameters = new HashMap<>();
                         while (cellIterator.hasNext()) {
                             Cell cell = cellIterator.next();
                             Object tempCellValue = "";
@@ -320,32 +319,92 @@ public class TagController implements Initializable {
                                 default:
                                     break;
                             }
-                            if (i == 0) {
-                                parameters.put("tagNo", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
-                            } else if (i == 1) {
-                                parameters.put("grossWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
-                            } else if (i == 2) {
-                                parameters.put("netWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
-                            } else if (i == 3) {
-                                parameters.put("stoneWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
-                            } else if (i == 4) {
-                                parameters.put("kundanWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
-                            } else if (i == 5) {
-                                parameters.put("pearlWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
-                            } else if (i == 6) {
-                                parameters.put("huid", !!tempCellValue.toString().isEmpty() ? "H: " + tempCellValue.toString().replace(".0", "") : "");
-                            } else if (i == 7) {
-                                parameters.put("tagPurity", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
-                            } else if (i == 8) {
-                                parameters.put("companyCode", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                            if (rowCount % 2 != 0) {
+                                if (i == 0) {
+                                    rowParameters.put("tagNo", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                } else if (i == 1) {
+                                    rowParameters.put("grossWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                } else if (i == 2) {
+                                    rowParameters.put("stoneWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                }  else if (i == 3) {
+                                    rowParameters.put("beadsWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                } else if (i == 4) {
+                                    rowParameters.put("kundanWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                } else if (i == 5) {
+                                    rowParameters.put("pearlWt", !tempCellValue.toString().isEmpty() ?   tempCellValue.toString() : "");
+                                } else if (i == 6) {
+                                    rowParameters.put("emeraldWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                } else if (i == 7) {
+                                    rowParameters.put("rubyWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                else if (i == 8) {
+                                    rowParameters.put("wsadWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                else if (i == 9) {
+                                    rowParameters.put("netWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                else if (i == 10) {
+                                    rowParameters.put("huid", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                else if (i == 11) {
+                                    rowParameters.put("tagPurity", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                else if (i == 12) {
+                                    rowParameters.put("companyCode", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                rowParameters.put("tagType", "");
+                            } else {
+                                if (i == 0) {
+                                    rowParameters.put("tagNo2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                } else if (i == 1) {
+                                    rowParameters.put("grossWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                } else if (i == 2) {
+                                    rowParameters.put("stoneWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                } else if (i == 3) {
+                                    rowParameters.put("beadsWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                } else if (i == 4) {
+                                    rowParameters.put("kundanWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                } else if (i == 5) {
+                                    rowParameters.put("pearlWt2", !tempCellValue.toString().isEmpty() ?  tempCellValue.toString() : "");
+                                } else if (i == 6) {
+                                    rowParameters.put("emeraldWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                } else if (i == 7) {
+                                    rowParameters.put("rubyWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                else if (i == 8) {
+                                    rowParameters.put("wsadWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                else if (i == 9) {
+                                    rowParameters.put("netWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                else if (i == 10) {
+                                    rowParameters.put("huid2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                else if (i == 11) {
+                                    rowParameters.put("tagPurity2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                else if (i == 12) {
+                                    rowParameters.put("companyCode2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                }
+                                rowParameters.put("tagType", "");
                             }
-                            parameters.put("tagType", "");
                             i++;
-                            tempCellValue = "";
                         }
-                        Constants.print(Constants.WeightTag.toString().replace("file:/", ""), parameters);
+                        rowDataList.add(rowParameters);
+                        if (rowDataList.size() % 2 == 0) {
+                            Map<String, Object> parameters1 = rowDataList.get(rowDataList.size() - 2);
+                            Map<String, Object> parameters2 = rowDataList.get(rowDataList.size() - 1);
+                            Map<String, Object> combinedParameters = new HashMap<>();
+                            combinedParameters.putAll(parameters1);
+                            combinedParameters.putAll(parameters2);
+                            Constants.print(Constants.WeightTag.toString().replace("file:/", ""), combinedParameters);
+                        }
                     }
                     rowCount++;
+                }
+                if (rowDataList.size() % 2 != 0) {
+                    Map<String, Object> lastParameters = rowDataList.get(rowDataList.size() - 1);
+                    Constants.print(Constants.WeightTag.toString().replace("file:/", ""), lastParameters);
                 }
                 wb.close();
                 error.setStyle("-fx-font-size: 15; -fx-text-fill: Green; -fx-font-weight: Bold;");
@@ -353,12 +412,12 @@ public class TagController implements Initializable {
             }
         } catch (Exception e) {
             e.printStackTrace();
-            error.setText("Print Faliure Check Your Excel " + e.getMessage());
+            error.setText("Print Failure. Check Your Excel " + e.getMessage());
             error.setStyle("-fx-font-size: 15; -fx-text-fill: red; -fx-font-weight: Bold;");
         }
     }
 
-    @FXML
+        @FXML
     void print(ActionEvent event) {
         if (Constants.emptyValidation("Tag Gross Wt", tagGrossWt.getText().isEmpty(), error) && Constants.emptyValidation("Tag Net Wt", tagNetWt.getText().isEmpty(), error)) {
             print();
