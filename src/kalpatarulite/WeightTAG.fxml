@@ -42,7 +42,7 @@
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="tagNumber" disable="true" opacity="0.99" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #D3D3D3; -fx-font-weight: bold; -fx-border-color: black;">
+                                                <TextField fx:id="tagNumber" disable="true" opacity="0.99" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #D3D3D3; -fx-font-weight: bold; -fx-border-color: black;">
                                                    <VBox.margin>
                                                       <Insets />
                                                    </VBox.margin>
@@ -90,7 +90,7 @@
                                           </VBox>
                                           <VBox layoutX="846.0" layoutY="10.0" spacing="10.0">
                                              <children>
-                                                <Label style="-fx-font-size: 15;" text="Emerald Wt" />
+                                                <Label maxWidth="77.0" minWidth="77.0" prefWidth="77.0" style="-fx-font-size: 15;" text="Emerald Wt" />
                                                 <TextField fx:id="tagEmeraldWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
@@ -181,7 +181,7 @@
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="tagNumber2" disable="true" opacity="0.99" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #D3D3D3; -fx-font-weight: bold; -fx-border-color: black;">
+                                                <TextField fx:id="tagNumber2" disable="true" opacity="0.99" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #D3D3D3; -fx-font-weight: bold; -fx-border-color: black;">
                                                    <VBox.margin>
                                                       <Insets />
                                                    </VBox.margin>
@@ -229,7 +229,7 @@
                                           </VBox>
                                           <VBox layoutX="846.0" layoutY="10.0" spacing="10.0">
                                              <children>
-                                                <Label style="-fx-font-size: 15;" text="Emerald Wt" />
+                                                <Label maxWidth="77.0" minWidth="77.0" prefWidth="77.0" style="-fx-font-size: 15;" text="Emerald Wt" />
                                                 <TextField fx:id="tagEmeraldWt2" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
@@ -350,7 +350,7 @@
                                                       <Insets />
                                                    </VBox.margin>
                                                 </Label>
-                                                <TextField fx:id="rNumber" onKeyPressed="#handle" prefHeight="40.0" prefWidth="200.0" style="-fx-font-size: 15; -fx-font-weight: bold;">
+                                                <TextField fx:id="rNumber" onKeyPressed="#handle" prefHeight="40.0" prefWidth="150.0" style="-fx-font-size: 15; -fx-font-weight: bold;">
                                                    <VBox.margin>
                                                       <Insets />
                                                    </VBox.margin>
@@ -398,7 +398,7 @@
                                           </VBox>
                                           <VBox spacing="10.0">
                                              <children>
-                                                <Label style="-fx-font-size: 15;" text="Emerald Wt" />
+                                                <Label maxWidth="77.0" minWidth="77.0" prefWidth="77.0" style="-fx-font-size: 15;" text="Emerald Wt" />
                                                 <TextField fx:id="rEmeraldWt" onKeyPressed="#handle" prefHeight="40.0" prefWidth="100.0" style="-fx-font-size: 15; -fx-font-weight: bold;" />
                                              </children>
                                              <padding>
