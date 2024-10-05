@@ -38,7 +38,7 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.xssf.usermodel.XSSFCellStyle;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-import org.json.simple.JSONObject;
+import org.json.JSONObject;
 import org.json.simple.parser.JSONParser;
 
 import javafx.scene.control.Alert;
@@ -55,7 +55,7 @@ public class Constants {
 
     public static String home = System.getProperty("user.home");
     public static final String fileDirectory = home + "/KalpaTaruLite";
-    public static final String urlParams = "http://anvillicense.com:80";
+    public static final String urlParams =  "http://77.37.47.215:8080/beebox";
     public static final File fileMove64 = new File("C:/Program Files (x86)/KalpaTaruLite/KalpaTaruLite.exe");
     public static final File fileMove32 = new File("C:/Program Files/KalpaTaruLite/KalpaTaruLite.exe");
     public static final String WeightTag = fileDirectory + "/WeightTag.jasper";
@@ -225,13 +225,12 @@ public class Constants {
 
     public static String licDateTime(String receivedDate) {
         try {
-            if (receivedDate != null && !receivedDate.equals("")) {
-                SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
-                Date date = simpleDateFormat.parse(receivedDate);
-                SimpleDateFormat simpleDateFormatLocal = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-                return simpleDateFormatLocal.format(date).toString();
+            if (receivedDate != null && !receivedDate.isEmpty()) {
+                SimpleDateFormat inputDateFormat = new SimpleDateFormat("dd-MM-yyyy");
+                Date date = inputDateFormat.parse(receivedDate);
+                SimpleDateFormat outputDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                return outputDateFormat.format(date);
             }
-
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -644,7 +643,7 @@ public class Constants {
         String timestamp = new SimpleDateFormat("yyyyMMddHHmmss").format(new Date());
         String uniqueFileName = "filename_" + timestamp + ".pdf";
         String filePath = System.getProperty("user.home") + File.separator + "Downloads" + File.separator + uniqueFileName;
-        JasperExportManager.exportReportToPdfFile(jasperPrint, filePath);
+//        JasperExportManager.exportReportToPdfFile(jasperPrint, filePath);
         boolean isPrinted = JasperPrintManager.printReport(jasperPrint, false);
         return isPrinted;
     }
@@ -753,13 +752,13 @@ public class Constants {
     public static boolean licenseUser() {
         try {
             JSONObject requestParam = new JSONObject();
-            requestParam.put("ProductLicenseKey", Constants.propertiesFile().getProperty("license"));
-            requestParam.put("baseboardid", getSystemMotherBoardSerialNumber());
-            requestParam.put("diskdriveid", hddSerialNumber());
-            requestParam.put("networkid", macAddress());
-            requestParam.put("machinename", hostName());
+            requestParam.put("licenseKey", Constants.propertiesFile().getProperty("license"));
+            requestParam.put("motherbordId", Constants.getSystemMotherBoardSerialNumber());
+            requestParam.put("harddriveId", Constants.hddSerialNumber());
+            requestParam.put("macAddressId", Constants.macAddress());
+            requestParam.put("machineName", Constants.hostName());
             // (requestParam);
-            URL url = new URL(Constants.urlParams + "/api/licensekey/user");
+            URL url = new URL(Constants.urlParams + "/userLimits/signin");
             byte[] postDataBytes = requestParam.toString().getBytes("UTF-8");
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
@@ -774,9 +773,12 @@ public class Constants {
                 data.append((char) c);
             }
             String intentData = data.toString();
-            JSONObject object = createJSONObject(intentData);
-            int status = Integer.parseInt(object.get("KeyStatus").toString());
-            return status == 0;
+            JSONObject object = new JSONObject(intentData);
+            System.out.println("Login Response :"+object);
+            int keyStatus = object.optInt("KeyStatus", -1);
+            System.out.println("keyStatus :"+keyStatus);
+            return keyStatus == 0;
+
         } catch (Exception e) {
             e.printStackTrace();
             return false;
@@ -787,13 +789,13 @@ public class Constants {
     public static boolean licensExpiry() {
         try {
             JSONObject requestParam = new JSONObject();
-            requestParam.put("ProductLicenseKey", Constants.propertiesFile().getProperty("license"));
-            requestParam.put("baseboardid", getSystemMotherBoardSerialNumber());
-            requestParam.put("diskdriveid", hddSerialNumber());
-            requestParam.put("networkid", macAddress());
-            requestParam.put("machinename", hostName());
+            requestParam.put("licenseKey", Constants.propertiesFile().getProperty("license"));
+            requestParam.put("motherbordId", Constants.getSystemMotherBoardSerialNumber());
+            requestParam.put("harddriveId", Constants.hddSerialNumber());
+            requestParam.put("macAddressId", Constants.macAddress());
+            requestParam.put("machineName", Constants.hostName());
             // (requestParam);
-            URL url = new URL(Constants.urlParams + "/api/licensekey/expiry");
+            URL url = new URL(Constants.urlParams + "/userLimits/signin");
             byte[] postDataBytes = requestParam.toString().getBytes("UTF-8");
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
@@ -808,21 +810,38 @@ public class Constants {
                 data.append((char) c);
             }
             String intentData = data.toString();
-            JSONObject object = createJSONObject(intentData);
-            JSONObject objectParams = (JSONObject) object.get("ResultParams");
-            int status = Integer.parseInt(object.get("KeyStatus").toString());
-            if (status == 0) {
+            JSONObject object = new JSONObject(intentData);
+            JSONObject objectParams = object.getJSONObject("response");
+            System.out.println("objectParams for license Expiry Method ;" + objectParams);
+            if (object.getInt("statusCode") == 200) {
                 String licenseKey = Constants.propertiesFile().getProperty("license");
                 String propertiesLic = home + "/" + macAddress().replace("-", "PS") + ".KalpaTaruKey";
                 File file = new File(propertiesLic);
+
+                if (!file.exists()) {
+                    System.err.println("The file does not exist: " + propertiesLic);
+                    return false;
+                }
+
+                if (!file.canRead() || !file.canWrite()) {
+                    System.err.println("The file cannot be read or written: " + propertiesLic);
+                    return false;
+                }
+
                 Properties properties = new Properties();
-                FileInputStream inputStream = new FileInputStream(file);
-                properties.load(inputStream);
-                FileOutputStream outputStream = new FileOutputStream(file);
-                properties.setProperty("license", licenseKey);
-                properties.setProperty("yesterday", EncryptionDecryptionAES.encrypt(Constants.currentdateandtime()));
-                properties.setProperty("expirydate", EncryptionDecryptionAES.encrypt(Constants.licDateTime(objectParams.get("expirydate").toString())));
-                properties.store(outputStream, "Create Section");
+
+                try (FileInputStream inputStream = new FileInputStream(file);
+                     FileOutputStream outputStream = new FileOutputStream(file)) {
+
+                    properties.load(inputStream);
+                    properties.setProperty("license", licenseKey);
+                    properties.setProperty("yesterday", EncryptionDecryptionAES.encrypt(Constants.currentdateandtime()));
+                    properties.setProperty("expirydate", EncryptionDecryptionAES.encrypt(Constants.licDateTime(objectParams.getString("expiryDate"))));
+                    properties.store(outputStream, "Create Section");
+                } catch (FileNotFoundException e) {
+                    System.err.println("File not found: " + e.getMessage());
+                    e.printStackTrace();
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -847,7 +866,7 @@ public class Constants {
         FileInputStream fis = null;
         Properties prop = null;
         try {
-            String propertiesLic = home + "/" + macAddress().replace("-", "PSR") + ".Key";
+            String propertiesLic = home + "/" + macAddress().replace("-", "PSR") + ".KalpaTaruKey";
             fis = new FileInputStream(new File(propertiesLic));
             prop = new Properties();
             prop.load(fis);
@@ -864,27 +883,47 @@ public class Constants {
     public static int compareDate() {
         try {
             SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+
+            // Decrypt and parse 'yesterday' and 'expirydate'
             Date yesterday = formatter.parse(EncryptionDecryptionAES.decrypt(Constants.propertiesFile().getProperty("yesterday")));
-            Calendar cal = Calendar.getInstance();
-            Date dateTime = cal.getTime();
-            String todayDate = formatter.format(dateTime);
-            Date todaydate = (Date) formatter.parse(todayDate);
             Date expirydate = formatter.parse(EncryptionDecryptionAES.decrypt(Constants.propertiesFile().getProperty("expirydate")));
-            int result = yesterday.compareTo(todaydate);
-            if (result == 0) {
-            } else if (result > 0) {
-            } else if (result < 0) {
-                result = todaydate.compareTo(expirydate);
+
+            // Get today's date
+
+            Calendar cal = Calendar.getInstance();
+            cal.set(Calendar.HOUR_OF_DAY, 0);
+            cal.set(Calendar.MINUTE, 0);
+            cal.set(Calendar.SECOND, 0);
+            cal.set(Calendar.MILLISECOND, 0);
+//            Date todaydate =Constants.nowLocalDate();
+            Date todaydate= new Date();
+
+            System.out.println("Yesterday Date: " + formatter.format(yesterday));
+            System.out.println("Today Date: " + formatter.format(todaydate));
+            System.out.println("Expiry Date: " + formatter.format(expirydate));
+
+            // Check if system date is tampered
+            if (todaydate.before(yesterday)) {
+                System.out.println("System date tampered!");
+                return -2; // Indicate date tampering
             }
-            return result;
+
+            // Check if the license is expired
+            if (todaydate.after(expirydate)) {
+                System.out.println("License expired!");
+                return 1; // Indicate license expired
+            }
+
+            // Valid date
+            return -1; // License is valid
+
         } catch (Exception e) {
-            return 1;
+            return -4; // Default to indicating license expired on exception
         }
     }
-
     public static boolean isExists() {
         try {
-            String propertiesLic = home + "/" + macAddress().replace("-", "PSR") + ".Key";
+            String propertiesLic = home + "/" + macAddress().replace("-", "PSR") + ".KalpaTaruKey";
             File file = new File(propertiesLic);
             return file.exists();
         } catch (Exception e) {

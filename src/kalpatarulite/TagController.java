@@ -293,7 +293,7 @@ public class TagController implements Initializable {
 
     private void tagTemplate() {
         try {
-            Constants.export("Tag Template", "Tag Template", "Tag Number,Gross Wt,Stone Wt,Beads Wt,Kundan Wt,Pearl Wt,Emerald Wt,Ruby Wt,WS/AD Wt,Coral Wt,Net Wt,HUID,Purity,Company Code");
+            Constants.export("Tag Template", "Tag Template", "Tag Number,Gross Wt,Stone Wt,Beads Wt,Kundan Wt,Pearl Wt,Emerald Wt,Ruby Wt,WS/AD Wt,Coral Wt,Net Wt,HUID,Company Code");
             error.setStyle("-fx-font-size: 15; -fx-text-fill: Green; -fx-font-weight: Bold;");
             error.setText("Please Check The Download Folder");
         } catch (Exception e) {
@@ -342,25 +342,25 @@ public class TagController implements Initializable {
                                 if (i == 0) {
                                     rowParameters.put("tagNo", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
                                 } else if (i == 1) {
-                                    rowParameters.put("grossWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                    rowParameters.put("grossWt", !tempCellValue.toString().isEmpty() ?  Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 } else if (i == 2) {
-                                    rowParameters.put("stoneWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                    rowParameters.put("stoneWt", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 }  else if (i == 3) {
-                                    rowParameters.put("beadsWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                    rowParameters.put("beadsWt", !tempCellValue.toString().isEmpty() ?Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 } else if (i == 4) {
-                                    rowParameters.put("kundanWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                    rowParameters.put("kundanWt", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 } else if (i == 5) {
-                                    rowParameters.put("pearlWt", !tempCellValue.toString().isEmpty() ?   tempCellValue.toString() : "");
+                                    rowParameters.put("pearlWt", !tempCellValue.toString().isEmpty() ?  Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))): "");
                                 } else if (i == 6) {
-                                    rowParameters.put("emeraldWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                    rowParameters.put("emeraldWt", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 } else if (i == 7) {
-                                    rowParameters.put("rubyWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                    rowParameters.put("rubyWt", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 }
                                 else if (i == 8) {
-                                    rowParameters.put("wsadWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                    rowParameters.put("wsadWt", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 }
                                 else if (i == 9) {
-                                    rowParameters.put("coralWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                    rowParameters.put("coralWt", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 }
                                 else if (i == 10) {
 //                                    rowParameters.put("netWt", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
@@ -380,9 +380,6 @@ public class TagController implements Initializable {
                                     rowParameters.put("huid", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
                                 }
                                 else if (i == 12) {
-                                    rowParameters.put("tagPurity", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
-                                }
-                                else if (i == 13) {
                                     rowParameters.put("companyCode", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
                                 }
                                 rowParameters.put("tagType", "");
@@ -390,25 +387,25 @@ public class TagController implements Initializable {
                                 if (i == 0) {
                                     rowParameters.put("tagNo2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
                                 } else if (i == 1) {
-                                    rowParameters.put("grossWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                    rowParameters.put("grossWt2", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 } else if (i == 2) {
-                                    rowParameters.put("stoneWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                    rowParameters.put("stoneWt2", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 } else if (i == 3) {
-                                    rowParameters.put("beadsWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                    rowParameters.put("beadsWt2", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 } else if (i == 4) {
-                                    rowParameters.put("kundanWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                    rowParameters.put("kundanWt2", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 } else if (i == 5) {
-                                    rowParameters.put("pearlWt2", !tempCellValue.toString().isEmpty() ?  tempCellValue.toString() : "");
+                                    rowParameters.put("pearlWt2", !tempCellValue.toString().isEmpty() ?  Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 } else if (i == 6) {
-                                    rowParameters.put("emeraldWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString() : "");
+                                    rowParameters.put("emeraldWt2", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 } else if (i == 7) {
-                                    rowParameters.put("rubyWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                    rowParameters.put("rubyWt2", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))): "");
                                 }
                                 else if (i == 8) {
-                                    rowParameters.put("wsadWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                    rowParameters.put("wsadWt2", !tempCellValue.toString().isEmpty() ?Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 }
                                 else if (i == 9) {
-                                    rowParameters.put("coralWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
+                                    rowParameters.put("coralWt2", !tempCellValue.toString().isEmpty() ? Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(Double.parseDouble(tempCellValue.toString())))) : "");
                                 }
                                 else if (i == 10) {
 //                                    rowParameters.put("netWt2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
@@ -428,9 +425,6 @@ public class TagController implements Initializable {
                                     rowParameters.put("huid2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
                                 }
                                 else if (i == 12) {
-                                    rowParameters.put("tagPurity2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
-                                }
-                                else if (i == 13) {
                                     rowParameters.put("companyCode2", !tempCellValue.toString().isEmpty() ? tempCellValue.toString().replace(".0", "") : "");
                                 }
                                 rowParameters.put("tagType", "");
