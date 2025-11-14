@@ -1,14 +1,20 @@
 package kalpatarulite;
 
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileWriter;
+import java.io.*;
+import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.*;
+import java.sql.*;
 
+import com.fazecast.jSerialComm.SerialPort;
+import javafx.scene.Scene;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
@@ -211,10 +217,13 @@ public class TagController implements Initializable {
     @FXML
     private TextField tagCoralWt2;
 
+    private SerialPortReader serialPortReader;
 
     Constants constants = new Constants();
 
     private static final String home = System.getProperty("user.home");
+    private static final String DB_URL = "jdbc:sqlite:kalpatharu.db";
+
 
     @FXML
     void reset(ActionEvent event) {
@@ -227,12 +236,34 @@ public class TagController implements Initializable {
         tagDigit.getSelectionModel().select("6");
         error.setText("");
         reduceStoneWt.getSelectionModel().select("Yes");
-        tagNumber.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
+        boolean isTagCheck1=false;
+        boolean isTagCheck2=false;
+        do{
+            String tagNum1=prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem()));
+            if (isTagNumberExists(tagNum1)) {
+                System.out.println("Tag1 already exists in the database.");
+                isTagCheck1=true;
+            } else {
+                insertTagNumber(tagNum1);
+                tagNumber.setText(tagNum1);
+            }
+        }while(isTagCheck1);
+
+        do{
+            String tagNum2=prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem()));
+            if (isTagNumberExists(tagNum2)) {
+                System.out.println("Tag2 already exists in the database.");
+                isTagCheck2=true;
+            } else {
+                insertTagNumber(tagNum2);
+                tagNumber2.setText(tagNum2);
+            }
+        }while(isTagCheck2);
     }
 
     @FXML
     void handle(KeyEvent event) {
-        final KeyCombination keyCtrlENTER = new KeyCodeCombination(KeyCode.ENTER, KeyCombination.CONTROL_DOWN);
+        final KeyCombination keyShiftENTER = new KeyCodeCombination(KeyCode.ENTER, KeyCombination.SHIFT_DOWN);
 
         if (event.getCode().equals(KeyCode.F1)) {
             if (Constants.emptyValidation("Tag Gross Wt", tagGrossWt.getText().isEmpty(), error) && Constants.emptyValidation("Tag Net Wt", tagNetWt.getText().isEmpty(), error)) {
@@ -278,10 +309,27 @@ public class TagController implements Initializable {
             laserBulkUpload();
         }
 
-        if (keyCtrlENTER.match(event)) {
-            SerialPortRead simpleRead = new SerialPortRead();
-            simpleRead.run();
-            tagGrossWt.setText(SerialPortRead.getData().toString());
+        if (keyShiftENTER.match(event)) {
+            // SerialPortReader disabled - using only Ctrl+W for weight reading
+            
+//            SerialPortRead simpleRead = new SerialPortRead();
+//            simpleRead.run();
+//            tagGrossWt.setText(SerialPortRead.getData().toString());
+//            if (serialPortReader != null) {
+//                serialPortReader.stopReading();
+//            }
+//            serialPortReader = new SerialPortReader(grossWeight -> {
+//                // Update the TextField with the gross weight received
+//                if(tagGrossWt != null) {
+//                    tagGrossWt.setText(String.valueOf(grossWeight));
+//                }
+//                if(tagGrossWt2 != null){
+//                    tagGrossWt2.setText(String.valueOf(grossWeight));
+//                }
+//            });
+//
+//            // Start reading from the serial port
+//            serialPortReader.startReading();
         }
 
     }
@@ -713,14 +761,12 @@ public class TagController implements Initializable {
         tagNetWt.clear();
         tagHUID.clear();
         tagPurity.clear();
-        tagNumber.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
         error.setText("");
         tagBeadsWt.clear();
         tagEmeraldWt.clear();
         tagRubyWt.clear();
         tagWsadWt.clear();
         tagCoralWt.clear();;
-        tagNumber2.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
         tagGrossWt2.clear();
         tagStoneWt2.clear();
         tagBeadsWt2.clear();
@@ -733,6 +779,29 @@ public class TagController implements Initializable {
         tagNetWt2.clear();
         tagHUID2.clear();
         tagPurity2.clear();
+        boolean isTagCheck1=false;
+        boolean isTagCheck2=false;
+        do{
+            String tagNum1=prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem()));
+            if (isTagNumberExists(tagNum1)) {
+                System.out.println("Tag1 already exists in the database.");
+                isTagCheck1=true;
+            } else {
+                insertTagNumber(tagNum1);
+                tagNumber.setText(tagNum1);
+            }
+        }while(isTagCheck1);
+
+        do{
+            String tagNum2=prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem()));
+            if (isTagNumberExists(tagNum2)) {
+                System.out.println("Tag2 already exists in the database.");
+                isTagCheck2=true;
+            } else {
+                insertTagNumber(tagNum2);
+                tagNumber2.setText(tagNum2);
+            }
+        }while(isTagCheck2);
     }
 
     @Override
@@ -742,8 +811,39 @@ public class TagController implements Initializable {
         prefix.setText("A");
         tagDigit.getItems().addAll("3", "4", "5", "6", "7", "8", "9");
         tagDigit.getSelectionModel().select("6");
-        tagNumber.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
-        tagNumber2.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
+        initializeDatabase();
+        tagGrossWt.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                Scene scene = newScene;
+                scene.getAccelerators().put(
+                        new KeyCodeCombination(KeyCode.W, KeyCombination.CONTROL_DOWN),
+                        this::readFromWeightMachine
+                );
+            }
+        });
+        boolean isTagCheck1=false;
+        boolean isTagCheck2=false;
+        do{
+        String tagNum1=prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem()));
+        if (isTagNumberExists(tagNum1)) {
+            System.out.println("Tag1 already exists in the database.");
+            isTagCheck1=true;
+        } else {
+            insertTagNumber(tagNum1);
+            tagNumber.setText(tagNum1);
+        }
+        }while(isTagCheck1);
+
+        do{
+        String tagNum2=prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem()));
+        if (isTagNumberExists(tagNum2)) {
+            System.out.println("Tag2 already exists in the database.");
+            isTagCheck2=true;
+        } else {
+            insertTagNumber(tagNum2);
+            tagNumber2.setText(tagNum2);
+        }
+        }while(isTagCheck2);
 
         print.setOnKeyPressed(event -> {
             if (event.getCode().equals(KeyCode.ENTER)) {
@@ -814,11 +914,34 @@ public class TagController implements Initializable {
         });
 
         prefix.setOnKeyReleased(event -> {
-            tagNumber.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
+            boolean isPrifixTagCheck1=false;
+
+            do{
+                String tagNum1=prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem()));
+                if (isTagNumberExists(tagNum1)) {
+                    System.out.println("Tag1 already exists in the database.");
+                    isPrifixTagCheck1=true;
+                } else {
+                    insertTagNumber(tagNum1);
+                    tagNumber.setText(tagNum1);
+                }
+            }while(isPrifixTagCheck1);
+
+
         });
 
         prefix.setOnKeyReleased(event -> {
-            tagNumber2.setText(prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem())));
+            boolean isPrifixTagCheck2=false;
+            do{
+                String tagNum2=prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem()));
+                if (isTagNumberExists(tagNum2)) {
+                    System.out.println("Tag2 already exists in the database.");
+                    isPrifixTagCheck2=true;
+                } else {
+                    insertTagNumber(tagNum2);
+                    tagNumber2.setText(tagNum2);
+                }
+            }while(isPrifixTagCheck2);
         });
 
         tagGrossWt.setOnKeyReleased(e -> {
@@ -987,6 +1110,147 @@ public class TagController implements Initializable {
             rNetWt.setText(Constants.gramRoundOff(String.valueOf(Constants.roundThreeDecimals(netWt))));
         });
 
+    }
+
+    private void readFromWeightMachine() {
+        try {
+            System.out.println("Reading weight from scale (Ctrl+W pressed)...");
+            String weight = getWeightFromSerialPort();
+            System.out.println("Raw weight data received: " + weight);
+            
+            // Check for errors
+            if (weight.startsWith("ERROR:")) {
+                System.out.println("Error reading weight: " + weight);
+                tagGrossWt.setText("0.00");
+                return;
+            }
+            
+            // Clean the data
+            weight = weight.replaceAll("[^\\d.]", "");
+            if (weight.isEmpty() || weight.equals(".") || !weight.matches("\\d*\\.?\\d+")) {
+                tagGrossWt.setText("0.00");
+                System.out.println("Invalid weight data received: " + weight);
+            } else {
+                tagGrossWt.setText(weight);
+                System.out.println("Weight set to: " + weight);
+            }
+
+        } catch (Exception e) {
+            System.out.println("Exception in readFromWeightMachine: " + e.getMessage());
+            e.printStackTrace();
+            tagGrossWt.setText("0.00");
+        }
+    }
+
+    private String getWeightFromSerialPort() {
+        SerialPort comPort = SerialPort.getCommPort("COM3");
+        comPort.setBaudRate(2400);
+        comPort.setParity(SerialPort.NO_PARITY);          // ✅ Parity None
+        comPort.setNumDataBits(8);                        // ✅ Data Bits 8
+        comPort.setNumStopBits(SerialPort.ONE_STOP_BIT);  // ✅ Stop Bits 1
+        comPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_SEMI_BLOCKING, 2000, 0);
+
+        if (!comPort.isOpen()) {
+            if (comPort.openPort()) {
+                System.out.println("Port opened successfully.");
+            } else {
+                System.out.println("Failed to open port.");
+                return "ERROR: Unable to open COM port.";
+            }
+        }
+
+        try {
+            InputStream in = comPort.getInputStream();
+            Scanner scanner = new Scanner(in);
+
+            long startTime = System.currentTimeMillis();
+            long timeout = 5000;
+            String weightLine = "";
+
+            while (System.currentTimeMillis() - startTime < timeout) {
+                if (scanner.hasNextLine()) {
+                    String line = scanner.nextLine().trim();
+                    System.out.println("Data received: " + line);
+
+                    if (line.startsWith("ST,")) {
+                        weightLine = line;
+                        break;
+                    }
+                } else {
+                    Thread.sleep(100);
+                }
+            }
+
+            if (!weightLine.isEmpty()) {
+                // Example line: ST,+0004.638 g
+                try {
+                    String numeric = weightLine.split(",")[1].trim().replace("g", "").trim();
+                    double weight = Double.parseDouble(numeric);
+                    System.out.println("Parsed weight: " + weight);
+                    return String.valueOf(weight);
+                } catch (Exception e) {
+                    return "ERROR: Failed to parse weight";
+                }
+            } else {
+                return "ERROR: No valid weight data received.";
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "ERROR: " + e.getMessage();
+        } finally {
+            if (comPort.isOpen()) {
+                comPort.closePort();
+                System.out.println("Port closed.");
+            }
+        }
+        }
+
+
+
+    private void insertTagNumber(String tagNumber) {
+        if (!isTagNumberExists(tagNumber)) {
+            String insertSQL = "INSERT INTO tag_details (tag_number) VALUES (?)";
+            try (Connection conn = DriverManager.getConnection(DB_URL);
+                 PreparedStatement pstmt = conn.prepareStatement(insertSQL)) {
+                pstmt.setString(1, tagNumber);
+                pstmt.executeUpdate();
+                System.out.println("Tag number inserted successfully.");
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        } else {
+            System.out.println("Tag number already exists.");
+        }
+    }
+
+    private boolean isTagNumberExists(String tagNumber) {
+        String query = "SELECT COUNT(*) FROM tag_details WHERE tag_number = ?";
+        try (Connection conn = DriverManager.getConnection(DB_URL);
+             PreparedStatement pstmt = conn.prepareStatement(query)) {
+            pstmt.setString(1, tagNumber);
+            ResultSet rs = pstmt.executeQuery();
+            return rs.getInt(1) > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    private void initializeDatabase() {
+        String createTableSQL = "CREATE TABLE IF NOT EXISTS tag_details (id INTEGER PRIMARY KEY AUTOINCREMENT, tag_number TEXT UNIQUE);";
+        try (Connection conn = DriverManager.getConnection(DB_URL);
+             Statement stmt = conn.createStatement()) {
+            stmt.execute(createTableSQL);
+            System.out.println("Database initialized successfully.");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private String generateRandomTag() {
+        Random random = new Random();
+        return prefix.getText() + Constants.getRandomNumberString(Integer.parseInt(tagDigit.getSelectionModel().getSelectedItem()));
     }
 
     public void initVariable() {

@@ -11,9 +11,9 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.file.Paths;
 import java.util.Properties;
+import org.json.JSONObject;
 
 import org.apache.commons.io.FileUtils;
-import org.json.simple.JSONObject;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -83,8 +83,8 @@ public class Activation {
             }
             String intentData = data.toString();
 
-            org.json.JSONObject object = new org.json.JSONObject(intentData);
-            org.json.JSONObject objectParams = object.getJSONObject("response");
+            JSONObject object = new JSONObject(intentData);
+            JSONObject objectParams = object.getJSONObject("response");
             System.out.println(objectParams);
 
             if (object.getInt("statusCode") == 201) {

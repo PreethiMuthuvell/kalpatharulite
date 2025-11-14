@@ -643,7 +643,7 @@ public class Constants {
         String timestamp = new SimpleDateFormat("yyyyMMddHHmmss").format(new Date());
         String uniqueFileName = "filename_" + timestamp + ".pdf";
         String filePath = System.getProperty("user.home") + File.separator + "Downloads" + File.separator + uniqueFileName;
-//        JasperExportManager.exportReportToPdfFile(jasperPrint, filePath);
+        JasperExportManager.exportReportToPdfFile(jasperPrint, filePath);
         boolean isPrinted = JasperPrintManager.printReport(jasperPrint, false);
         return isPrinted;
     }
@@ -753,6 +753,7 @@ public class Constants {
         try {
             JSONObject requestParam = new JSONObject();
             requestParam.put("licenseKey", Constants.propertiesFile().getProperty("license"));
+            requestParam.put("productCode","KL");
             requestParam.put("motherbordId", Constants.getSystemMotherBoardSerialNumber());
             requestParam.put("harddriveId", Constants.hddSerialNumber());
             requestParam.put("macAddressId", Constants.macAddress());
@@ -790,6 +791,7 @@ public class Constants {
         try {
             JSONObject requestParam = new JSONObject();
             requestParam.put("licenseKey", Constants.propertiesFile().getProperty("license"));
+            requestParam.put("productCode","KL");
             requestParam.put("motherbordId", Constants.getSystemMotherBoardSerialNumber());
             requestParam.put("harddriveId", Constants.hddSerialNumber());
             requestParam.put("macAddressId", Constants.macAddress());
@@ -815,7 +817,7 @@ public class Constants {
             System.out.println("objectParams for license Expiry Method ;" + objectParams);
             if (object.getInt("statusCode") == 200) {
                 String licenseKey = Constants.propertiesFile().getProperty("license");
-                String propertiesLic = home + "/" + macAddress().replace("-", "PS") + ".KalpaTaruKey";
+                String propertiesLic = home + "/" + macAddress().replace("-", "PSR") + ".KalpaTaruKey";
                 File file = new File(propertiesLic);
 
                 if (!file.exists()) {
