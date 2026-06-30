@@ -14,6 +14,7 @@ import java.net.URL;
 import java.net.UnknownHostException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.DosFileAttributes;
 import java.text.DateFormat;
 import java.text.DecimalFormat;
@@ -29,6 +30,7 @@ import java.util.Date;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Random;
+import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -55,10 +57,67 @@ public class Constants {
 
     public static String home = System.getProperty("user.home");
     public static final String fileDirectory = home + "/KalpaTaruLite";
-    public static final String urlParams =  "http://77.37.47.215:8080/beebox";
+    public static final String urlParams =  "http://31.97.230.196:8080/beebox";
     public static final File fileMove64 = new File("C:/Program Files (x86)/KalpaTaruLite/KalpaTaruLite.exe");
     public static final File fileMove32 = new File("C:/Program Files/KalpaTaruLite/KalpaTaruLite.exe");
     public static final String WeightTag = fileDirectory + "/WeightTag.jasper";
+    private static final String LICENSE_FILE_NAME = "KalpaTaruLite.KalpaTaruKey";
+
+    private static File canonicalLicenseFile() {
+        return new File(home, LICENSE_FILE_NAME);
+    }
+
+    public static String currentLicenseFilePath() throws Exception {
+        return canonicalLicenseFile().getAbsolutePath();
+    }
+
+    private static String safeCurrentLicenseFilePath() {
+        try {
+            return canonicalLicenseFile().getAbsolutePath();
+        } catch (Exception e) {
+            System.err.println("Unable to resolve current machine license path: " + e.getMessage());
+        }
+        return null;
+    }
+
+    private static File[] existingLicenseFiles() {
+        File homeDir = new File(home);
+        File[] existingLicenseFiles = homeDir.listFiles(
+                (dir, name) -> name != null
+                        && name.endsWith(".KalpaTaruKey")
+                        && !name.equalsIgnoreCase(LICENSE_FILE_NAME));
+
+        if (existingLicenseFiles != null && existingLicenseFiles.length > 0) {
+            Arrays.sort(existingLicenseFiles, (a, b) -> Long.compare(b.lastModified(), a.lastModified()));
+        }
+        return existingLicenseFiles;
+    }
+
+    public static File resolveLicenseFile() throws Exception {
+        File canonicalFile = canonicalLicenseFile();
+        if (canonicalFile.exists()) {
+            return canonicalFile;
+        }
+
+        File[] legacyLicenseFiles = existingLicenseFiles();
+        if (legacyLicenseFiles != null && legacyLicenseFiles.length > 0) {
+            File latestLegacyFile = legacyLicenseFiles[0];
+            try {
+                Files.copy(latestLegacyFile.toPath(), canonicalFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                return canonicalFile;
+            } catch (IOException e) {
+                System.err.println("Unable to migrate legacy license file: " + e.getMessage());
+                return latestLegacyFile;
+            }
+        }
+
+        String currentPath = safeCurrentLicenseFilePath();
+        if (currentPath != null) {
+            return new File(currentPath);
+        }
+
+        return new File(home + "/KalpaTaruLite.KalpaTaruKey");
+    }
 
     public static String currentdateandtime() throws ParseException {
         String today = "";
@@ -789,8 +848,9 @@ public class Constants {
     @SuppressWarnings("unchecked")
     public static boolean licensExpiry() {
         try {
+            String localLicenseKey = Constants.propertiesFile().getProperty("license");
             JSONObject requestParam = new JSONObject();
-            requestParam.put("licenseKey", Constants.propertiesFile().getProperty("license"));
+            requestParam.put("licenseKey", localLicenseKey);
             requestParam.put("productCode","KL");
             requestParam.put("motherbordId", Constants.getSystemMotherBoardSerialNumber());
             requestParam.put("harddriveId", Constants.hddSerialNumber());
@@ -816,9 +876,8 @@ public class Constants {
             JSONObject objectParams = object.getJSONObject("response");
             System.out.println("objectParams for license Expiry Method ;" + objectParams);
             if (object.getInt("statusCode") == 200) {
-                String licenseKey = Constants.propertiesFile().getProperty("license");
-                String propertiesLic = home + "/" + macAddress().replace("-", "PSR") + ".KalpaTaruKey";
-                File file = new File(propertiesLic);
+                File file = resolveLicenseFile();
+                String propertiesLic = file.getAbsolutePath();
 
                 if (!file.exists()) {
                     System.err.println("The file does not exist: " + propertiesLic);
@@ -831,24 +890,55 @@ public class Constants {
                 }
 
                 Properties properties = new Properties();
+                String newExpiryEncrypted = EncryptionDecryptionAES.encrypt(Constants.licDateTime(objectParams.getString("expiryDate")));
+                String newYesterdayEncrypted = EncryptionDecryptionAES.encrypt(Constants.currentdateandtime());
 
-                try (FileInputStream inputStream = new FileInputStream(file);
-                     FileOutputStream outputStream = new FileOutputStream(file)) {
-
+                try (FileInputStream inputStream = new FileInputStream(file)) {
                     properties.load(inputStream);
-                    properties.setProperty("license", licenseKey);
-                    properties.setProperty("yesterday", EncryptionDecryptionAES.encrypt(Constants.currentdateandtime()));
-                    properties.setProperty("expirydate", EncryptionDecryptionAES.encrypt(Constants.licDateTime(objectParams.getString("expiryDate"))));
+                }
+
+                String existingLicense = properties.getProperty("license", "");
+                String existingExpiry = properties.getProperty("expirydate", "");
+                String existingYesterday = properties.getProperty("yesterday", "");
+
+                boolean refreshYesterday = shouldRefreshYesterday(existingYesterday);
+                boolean shouldWrite = !localLicenseKey.equals(existingLicense)
+                        || !newExpiryEncrypted.equals(existingExpiry)
+                        || refreshYesterday;
+
+                if (!shouldWrite) {
+                    return true;
+                }
+
+                try (FileOutputStream outputStream = new FileOutputStream(file)) {
+                    properties.setProperty("license", localLicenseKey);
+                    properties.setProperty("yesterday", refreshYesterday ? newYesterdayEncrypted : existingYesterday);
+                    properties.setProperty("expirydate", newExpiryEncrypted);
                     properties.store(outputStream, "Create Section");
                 } catch (FileNotFoundException e) {
                     System.err.println("File not found: " + e.getMessage());
                     e.printStackTrace();
                 }
+                return true;
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
         return false;
+    }
+
+    private static boolean shouldRefreshYesterday(String encryptedYesterday) {
+        try {
+            if (encryptedYesterday == null || encryptedYesterday.trim().isEmpty()) {
+                return true;
+            }
+
+            String decryptedYesterday = EncryptionDecryptionAES.decrypt(encryptedYesterday);
+            LocalDate storedDate = getDate(decryptedYesterday, "yyyy-MM-dd HH:mm:ss.S");
+            return storedDate == null || !nowLocalDate().equals(storedDate);
+        } catch (Exception e) {
+            return true;
+        }
     }
 
     public static JSONObject createJSONObject(String jsonString) {
@@ -868,8 +958,8 @@ public class Constants {
         FileInputStream fis = null;
         Properties prop = null;
         try {
-            String propertiesLic = home + "/" + macAddress().replace("-", "PSR") + ".KalpaTaruKey";
-            fis = new FileInputStream(new File(propertiesLic));
+            File licenseFile = resolveLicenseFile();
+            fis = new FileInputStream(licenseFile);
             prop = new Properties();
             prop.load(fis);
         } catch (FileNotFoundException fnfe) {
@@ -877,7 +967,9 @@ public class Constants {
         } catch (IOException ioe) {
             ioe.printStackTrace();
         } finally {
-            fis.close();
+            if (fis != null) {
+                fis.close();
+            }
         }
         return prop;
     }
@@ -925,9 +1017,8 @@ public class Constants {
     }
     public static boolean isExists() {
         try {
-            String propertiesLic = home + "/" + macAddress().replace("-", "PSR") + ".KalpaTaruKey";
-            File file = new File(propertiesLic);
-            return file.exists();
+            File licenseFile = resolveLicenseFile();
+            return licenseFile.exists();
         } catch (Exception e) {
             e.printStackTrace();
         }

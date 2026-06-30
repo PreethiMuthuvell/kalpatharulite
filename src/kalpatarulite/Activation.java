@@ -88,8 +88,8 @@ public class Activation {
             System.out.println(objectParams);
 
             if (object.getInt("statusCode") == 201) {
-                String propertiesLic = Constants.home + "/" + Constants.macAddress().replace("-", "PSR") + ".KalpaTaruKey";
-                File file = new File(propertiesLic);
+                File file = Constants.resolveLicenseFile();
+                String propertiesLic = file.getAbsolutePath();
                 Properties properties = new Properties();
                 if (!file.exists()) {
                     file.createNewFile();
